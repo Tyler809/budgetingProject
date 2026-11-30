@@ -1,0 +1,93 @@
+#include <iostream>
+#include <limits>
+#include "Budget.h"
+#include "../BudgetProgram/CategoryProgram/CategoryManager.h"
+
+using namespace std;
+
+
+int LoadBudget(string path) {
+    cout << path << endl;
+
+    CategoryManager* categorymanager = new CategoryManager(path);
+
+    int choice = 0;
+    while (choice != 4) {
+        bool reprompt = true;
+        while (reprompt) {
+            cout << "What would you like to do?" << endl;
+            cout << "\t1. View Budget" << endl << "\t2. View Transactions" << endl << "\t3. Add a transaction" << endl << "\t4. Exit" << endl;
+            cout << "Choose: ";
+
+            if (!(cin >> choice) || choice <= 0 || choice > 4) {
+                cout << "choice must be one of the options above." << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            } else {
+                reprompt = false;
+            }
+        }
+
+        switch (choice) {
+            case 1:
+                DisplayBudget(categorymanager);
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                categorymanager->clearCategories();
+                delete categorymanager;
+                break;
+        }
+    }
+
+    return 0;
+}
+
+
+int DisplayBudget(CategoryManager* manager) {
+    int choice = 0;
+    while (choice != 4) {
+        vector<Category*> accounts = manager->getAccounts();
+        vector<Category*> categories = manager->getCategories();
+
+        cout << "Accounts" << endl;
+        for (Category* ptr : accounts) {
+            cout << ptr->getName() << " : " << ptr->getBalance() << endl;
+        }
+
+        cout << "Categories" << endl;
+        for (Category* ptr : categories) {
+            cout << ptr->getName() << " : " << ptr->getBalance() << endl;
+        }
+
+        bool reprompt = true;
+        while (reprompt) {
+            cout << "What do you want to do?" << endl;
+            cout << "\t1. Add a Category" << endl << "\t2. Delete a category" << endl << "\t3. Balance Categories" << endl << "\t4. Exit" << endl;
+            cout << "Choose: ";
+            if (!(cin >> choice) || choice <= 0 || choice > 4) {
+                cout << "choice must be one of the options above." << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            } else {
+                reprompt = false;
+            }
+        }
+
+        switch (choice) {
+        case 1:
+            break;
+        case 2:
+            break;
+        case 3:
+            manager->BalanceCategories();
+            break;
+        case 4:
+            break;
+        }
+    }
+    return 0;
+}
