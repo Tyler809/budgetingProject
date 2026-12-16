@@ -1,4 +1,5 @@
 #include <string>
+#include <cmath>
 #include "Category.h"
 
 using namespace std;
@@ -11,6 +12,7 @@ Category::Category(string name, bool account, double balance) {
 
 int Category::SetBalance(double balance) {
     this->Balance = balance;
+    this->Balance = round((this->Balance * 100)) / 100.0;
     return 0;
 }
 
@@ -20,6 +22,7 @@ double Category::getBalance() {
 
 int Category::UpdateBalance(double amount) {
     this->Balance += amount;
+    this->Balance = round((this->Balance * 100)) / 100.0;
     return 0;
 }
 
