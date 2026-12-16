@@ -110,7 +110,8 @@ int CategoryManager::BalanceCategories() {
             switch (choice) {
             case 1:
                 cout << "What Account would you like to update: ";
-                cin >> selection;
+                cin.ignore();
+                getline(cin, selection);
                 cout << "How much do you want to change it by (negative to subtract): ";
                 if (!(cin >> amount)) {
                     cout << "choice must be a number" << endl;
@@ -127,7 +128,8 @@ int CategoryManager::BalanceCategories() {
                 break;
             case 2:
                 cout << "What Category would you like to update: ";
-                cin >> selection;
+                cin.ignore();
+                getline(cin, selection);
                 cout << "How much do you want to change it by (negative to subtract): ";
                 if (!(cin >> amount)) {
                     cout << "choice must be a number" << endl;
@@ -148,5 +150,93 @@ int CategoryManager::BalanceCategories() {
         }
     }
 
+    return 0;
+}
+
+int CategoryManager::AddCategory() {
+    string name;
+    bool account;
+    double balance;
+
+    cout << "Enter the name for the new category: ";
+    cin.ignore();
+    getline(cin, name);
+
+    string acc;
+    cout << "Is this an account? (Y/N): ";
+    cin >> acc;
+    account = acc == "Y";
+
+    cout << "Enter the balance for the category. (digits after second decimal place will be ignored): $";
+
+    while (!(cin >> balance)) {
+        cout << "Balance must be a number." << endl;
+        cout << "Enter the balance for the category. (balance will be rounded to 2 decimal places): $";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+
+    Category* category = new Category(name, account, balance);
+    if (account) {
+        Accounts.push_back(category);
+    } else {
+        Categories.push_back(category);
+    }
+
+    return 0;
+}
+
+int CategoryManager::DeleteCategory() {
+    int choice = 0;
+    while (choice != 3) {
+        for (Category* ptr : Accounts) {
+            cout << ptr->getName() << " : $" << ptr->getBalance() << endl;
+        }
+
+        cout << "Categories" << endl;
+        for (Category* ptr : Categories) {
+            cout << ptr->getName() << " : $" << ptr->getBalance() << endl;
+        }
+
+        cout << "What do you want to do?" << endl;
+        cout << "\t1. Delete an Account" << endl << "\t2. Delete a category" << endl << "\t3. Exit" << endl;
+        cout << "Choose: ";
+        if (!(cin >> choice) || choice <= 0 || choice > 3) {
+            cout << "choice must be one of the options above." << endl;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        } else {
+            size_t selection;
+            switch (choice) {
+            case 1:
+                cout << "what Account do you want to delete? Enter the number of the account you want to delete. 1 is the top, 2 is the next, and so on. Enter an invalid input to cancel: ";
+                if (!(cin >> selection) || selection <= 0 || selection > Accounts.size()) {
+                    cout << "Invalid selection. Canceling deletion." << endl;
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                }
+                selection -= 1;
+
+                delete Accounts[selection];
+                Accounts.erase(Accounts.begin() + selection);
+                break;
+            case 2:
+                
+                cout << "what Category do you want to delete? Enter the number of the category you want to delete. 1 is the top, 2 is the next, and so on. Enter an invalid input to cancel: ";
+                if (!(cin >> selection) || selection <= 0 || selection > Categories.size()) {
+                    cout << "Invalid selection. Canceling deletion." << endl;
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                }
+                selection -= 1;
+
+                delete Categories[selection];
+                Categories.erase(Categories.begin() + selection);
+                break;
+            case 3:
+                return 0;
+            }
+        }
+    }
     return 0;
 }

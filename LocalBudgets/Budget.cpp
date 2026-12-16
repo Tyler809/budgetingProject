@@ -79,8 +79,10 @@ int DisplayBudget(CategoryManager* manager) {
 
         switch (choice) {
         case 1:
+            manager->AddCategory();
             break;
         case 2:
+            manager->DeleteCategory();
             break;
         case 3:
             manager->BalanceCategories();
