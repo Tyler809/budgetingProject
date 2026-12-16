@@ -19,6 +19,7 @@ class CategoryManager {
     int clearCategories();
     vector<Category*> getAccounts();
     vector<Category*> getCategories();
+    int UpdateCategories(double amount);
 };
 
 #endif
