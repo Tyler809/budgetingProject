@@ -167,7 +167,7 @@ int CategoryManager::AddCategory() {
     cin >> acc;
     account = acc == "Y";
 
-    cout << "Enter the balance for the category. (digits after second decimal place will be ignored): $";
+    cout << "Enter the balance for the category. (balance will be rounded to 2 decimal places): $";
 
     while (!(cin >> balance)) {
         cout << "Balance must be a number." << endl;
@@ -214,11 +214,12 @@ int CategoryManager::DeleteCategory() {
                     cout << "Invalid selection. Canceling deletion." << endl;
                     cin.clear();
                     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                }
-                selection -= 1;
+                } else {
+                    selection -= 1;
 
-                delete Accounts[selection];
-                Accounts.erase(Accounts.begin() + selection);
+                    delete Accounts[selection];
+                    Accounts.erase(Accounts.begin() + selection);
+                }
                 break;
             case 2:
                 
@@ -227,14 +228,52 @@ int CategoryManager::DeleteCategory() {
                     cout << "Invalid selection. Canceling deletion." << endl;
                     cin.clear();
                     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                }
-                selection -= 1;
+                } else {
+                    selection -= 1;
 
-                delete Categories[selection];
-                Categories.erase(Categories.begin() + selection);
+                    delete Categories[selection];
+                    Categories.erase(Categories.begin() + selection);
+                }
                 break;
             case 3:
                 return 0;
+            }
+        }
+    }
+    return 0;
+}
+
+int CategoryManager::UpdateCategories(double amount) {
+    amount = round ((amount) * 100.0) / 100.0;
+    while (amount != 0) {
+        cout << "Accounts" << endl;
+        for (Category* ptr : Accounts) {
+            cout << ptr->getName() << " : $" << ptr->getBalance() << endl;
+        }
+
+        if (amount > 0) {
+            cout << "You need to add $" << amount << " more to finish the transaction." << endl;
+        } else {
+            cout << "You need to remove $" << amount * -1 << " more to finish the transaction." << endl;
+        }
+        string selection;
+        string name;
+        cout << "What Account would you like to update: ";
+        cin.ignore();
+        getline(cin, selection);
+        cout << "How much do you want to change it by (negative to subtract): ";
+        double change;
+        if (!(cin >> change)) {
+            cout << "choice must be a number" << endl;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        } else {
+            for (Category* ptr : Accounts) {
+                name = ptr->getName();
+                if (name == selection) {
+                    ptr->UpdateBalance(change);
+                    amount = round((amount - change) * 100.0) / 100.0;
+                }
             }
         }
     }

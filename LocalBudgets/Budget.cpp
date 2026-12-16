@@ -1,7 +1,6 @@
 #include <iostream>
 #include <limits>
 #include "Budget.h"
-#include "../BudgetProgram/CategoryProgram/CategoryManager.h"
 
 using namespace std;
 
@@ -10,6 +9,7 @@ int LoadBudget(string path) {
     cout << path << endl;
 
     CategoryManager* categorymanager = new CategoryManager(path);
+    TransactionManager* transactionmanager = new TransactionManager(path, categorymanager);
 
     int choice = 0;
     while (choice != 4) {
@@ -33,19 +33,22 @@ int LoadBudget(string path) {
                 DisplayBudget(categorymanager);
                 break;
             case 2:
+                DisplayTransactions(transactionmanager);
                 break;
             case 3:
+                transactionmanager->AddTransaction();
                 break;
             case 4:
                 categorymanager->clearCategories();
+                transactionmanager->clearTransactions();
                 delete categorymanager;
+                delete transactionmanager;
                 break;
         }
     }
 
     return 0;
 }
-
 
 int DisplayBudget(CategoryManager* manager) {
     int choice = 0;
@@ -86,6 +89,47 @@ int DisplayBudget(CategoryManager* manager) {
             break;
         case 3:
             manager->BalanceCategories();
+            break;
+        case 4:
+            break;
+        }
+    }
+    return 0;
+}
+
+int DisplayTransactions(TransactionManager* manager) {
+    int choice = 0;
+    while (choice != 4) {
+        vector<Transaction*> transactions = manager->getTransactions();
+
+        cout << "Transactions" << endl;
+        for (Transaction* ptr : transactions) {
+            cout << ptr->getName() << " : $" << ptr->getAmount() << endl;
+        }
+
+        bool reprompt = true;
+        while (reprompt) {
+            cout << "What do you want to do?" << endl;
+            cout << "\t1. Add a Transaction" << endl << "\t2. Delete a Transaction" << endl << "\t3. Clear Transactions" << endl << "\t4. Exit" << endl;
+            cout << "Choose: ";
+            if (!(cin >> choice) || choice <= 0 || choice > 4) {
+                cout << "choice must be one of the options above." << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            } else {
+                reprompt = false;
+            }
+        }
+
+        switch (choice) {
+        case 1:
+            manager->AddTransaction();
+            break;
+        case 2:
+            manager->DeleteTransaction();
+            break;
+        case 3:
+            manager->clearTransactions();
             break;
         case 4:
             break;

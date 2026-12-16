@@ -3,12 +3,12 @@
 
 #include <string>
 #include "../BudgetProgram/CategoryProgram/CategoryManager.h"
+#include "../BudgetProgram/TransactionProgram/TransactionManager.h"
 
 using namespace std;
 
 int LoadBudget(string path);
-int BalanceBudget();
 int DisplayBudget(CategoryManager * manager);
-int DisplayTransactions();
+int DisplayTransactions(TransactionManager* manager);
 
 #endif
