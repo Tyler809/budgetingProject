@@ -11,6 +11,7 @@ namespace fs = std::filesystem;
 int SelectBudget();
 int ImportBudget();
 int exportBudget();
+int CreateBudget();
 
 int main() {
     while (true) {
@@ -18,9 +19,9 @@ int main() {
         bool reprompt = true;
         while (reprompt) {
             cout << "What do you want to do?" << endl;
-            cout << "\t1. Open Budget" << endl << "\t2. Import Budget" << endl << "\t3. Export Budget" << endl << "\t4. Exit" << endl;
+            cout << "\t1. Open Budget" << endl << "\t2. Import Budget" << endl << "\t3. Export Budget" << endl << "\t4. Create New Budget" << endl << "\t5. Exit" << endl;
             cout << "Choose: ";
-            if (!(cin >> choice) || choice <= 0 || choice > 4) {
+            if (!(cin >> choice) || choice <= 0 || choice > 5) {
                 cout << "choice must be one of the options above." << endl;
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -40,6 +41,9 @@ int main() {
             exportBudget();
             break;
         case 4:
+            CreateBudget();
+            break;
+        case 5:
             return 0;
         }
     }
@@ -164,5 +168,31 @@ int exportBudget() {
         return 1;
     }
     cout << "Exported" << endl;
+    return 0;
+}
+
+int CreateBudget() {
+    cout << "What should the budget name be (will fail if budget with that name exists): ";
+    string selection;
+    cin.ignore();
+    getline(cin, selection);
+
+    string budget = "LocalBudgets/Budgets/" + selection + ".txt";
+    
+    ifstream old_file(budget);
+
+    if (!old_file.is_open()) {
+        ofstream file(budget);
+
+        if (!file) {
+            cout << "failed to create file." << endl;
+            return 1;
+        }
+
+        cout << "Budget Created" << endl;
+    } else {
+        cout << "Budget already exists" << endl;
+        return 1;
+    }
     return 0;
 }
