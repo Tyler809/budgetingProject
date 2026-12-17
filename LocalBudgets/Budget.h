@@ -10,5 +10,6 @@ using namespace std;
 int LoadBudget(string path);
 int DisplayBudget(CategoryManager * manager);
 int DisplayTransactions(TransactionManager* manager);
+int SaveBudget(string path, CategoryManager* Categories, TransactionManager* Transactions);
 
 #endif

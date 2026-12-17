@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <limits>
 #include "Budget.h"
 
@@ -39,6 +40,7 @@ int LoadBudget(string path) {
                 transactionmanager->AddTransaction();
                 break;
             case 4:
+                SaveBudget(path, categorymanager, transactionmanager);
                 categorymanager->clearCategories();
                 transactionmanager->clearTransactions();
                 delete categorymanager;
@@ -135,5 +137,32 @@ int DisplayTransactions(TransactionManager* manager) {
             break;
         }
     }
+    return 0;
+}
+
+int SaveBudget(string path, CategoryManager* Categories, TransactionManager* Transactions) {
+    ofstream file(path);
+
+    if (!file) {
+        cerr << "Failed to open file.\n";
+        return 1;
+    }
+
+    vector<Category*> accounts = Categories->getAccounts();
+    vector<Category*> categories = Categories->getCategories();
+    vector<Transaction*> transactions = Transactions->getTransactions();
+
+    for (Category* ptr : accounts) {
+        file << "Category," << ptr->getName() << ",1," << ptr->getBalance() << endl;
+    }
+
+    for (Category* ptr : categories) {
+        file << "Category," << ptr->getName() << ",0," << ptr->getBalance() << endl;
+    }
+
+    for (Transaction* ptr : transactions) {
+        file << "Transaction," << ptr->getName() << "," << ptr->getAmount() << endl;
+    }
+
     return 0;
 }
