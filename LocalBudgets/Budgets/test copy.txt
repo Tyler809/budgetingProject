@@ -1,0 +1,9 @@
+Transaction,Transaction1,100.53
+Category,test 1,1,0
+Category,test2,0,273.49
+Transaction,Transaction2,20.24
+Transaction,Transaction3,67.69
+Category,test3,1,150.21
+Category,test4,1,20.93
+Transaction,Transaction4,10.21
+Transaction,Transaction5,38.05
