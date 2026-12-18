@@ -17,25 +17,30 @@ int test_import_budget();
 int test_export_budget();
 
 int main() {
-    test_import_budget();
-    test_export_budget();
+    int results[6];
+    results[0] = test_import_budget();
+    results[1] = test_export_budget();
     CategoryManager* categorymanager = new CategoryManager("LocalBudgets/Budgets/TestFile.txt");
-    test_balance_budget(categorymanager);
-    test_add_category(categorymanager);
-    test_delete_category(categorymanager);
+    results[2] = test_balance_budget(categorymanager);
+    results[3] = test_add_category(categorymanager);
+    results[4] = test_delete_category(categorymanager);
     TransactionManager* transactionmanager = new TransactionManager("LocalBudgets/Budgets/TestFile.txt", categorymanager);
-    test_add_transaction(categorymanager, transactionmanager);
+    results[5] = test_add_transaction(categorymanager, transactionmanager);
     categorymanager->clearCategories();
     transactionmanager->clearTransactions();
     delete transactionmanager;
     delete categorymanager;
+
+    cout << endl << endl;
+    for (int i : results) {
+        cout << i << endl;
+    }
+
     return 0;
 }
 
 int test_import_budget() {
     cout << "Testing Import" << endl;
-    // string import = "C:\\TestFile.txt";
-    // cout << import << endl;
 
     ofstream write("C:/files/TestFile.txt");
 
