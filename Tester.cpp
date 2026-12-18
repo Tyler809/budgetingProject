@@ -314,7 +314,7 @@ int test_add_category(CategoryManager* manager) {
 int test_delete_category(CategoryManager* manager) {
     cout << "Testing Delete Category" << endl;
 
-    istringstream fakeInput("\n1\n3\n2\n1\n3\n");
+    istringstream fakeInput("\n1\n3\n2\n1\n1\napple\n3\n");
     streambuf* originalCinBuffer = cin.rdbuf(fakeInput.rdbuf());
 
     manager->DeleteCategory();
